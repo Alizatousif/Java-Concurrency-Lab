@@ -7,7 +7,8 @@ public class ThreadLogger {
 
     public static void main(String[] args) {
 
-        ReentrantLock lock = new ReentrantLock();
+    	// Fair ReentrantLock prevents thread starvation by granting access in FIFO order
+    	final ReentrantLock lock = new ReentrantLock(true);
 
         Runnable task = () -> {
 
